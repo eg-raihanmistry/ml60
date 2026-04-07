@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Euphoria GenX</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css">
+</head>
+
+<body>
+    <div class="container my-5">
+        <div class="text-center">
+            <h3>Crop Prediction Project</h3>
+        </div>
+        
+        <form method="post">
+            {% csrf_token %}
+            <div class="col-6 mx-auto">
+                 {% if prediction is not None %}
+                    <div
+                        class="alert alert-primary my-3"
+                        role="alert"
+                    >
+                        Predicted Crop Is <strong>{{ prediction }}</strong>
+                    </div>
+                {% endif %}
+                <div class="my-2">
+                    <label for="temperature" class="form-label">Temperature</label>
+                    <input type="text" class="form-control" name="temperature" id="temperature">
+                </div>
+                <div class="my-2">
+                    <label for="humidity" class="form-label">Humidity</label>
+                    <input type="text" class="form-control" name="humidity" id="humidity">
+                </div>
+                <div class="my-2">
+                    <label for="phlabel" class="form-label">PH Level</label>
+                    <input type="text" class="form-control" name="phlabel" id="phlabel">
+                </div>
+                <div class="my-2">
+                    <label for="water_availablity" class="form-label">Water Availablity</label>
+                    <input type="text" class="form-control" name="water_availablity" id="water_availablity">
+                </div>
+                <div class="my-2">
+                    <label for="season" class="form-label">Select Season</label>
+                    <select class="form-select form-select" name="season" id="season">
+                        <option value="0.0">Rainy</option>
+                        <option value="3.0">Winter</option>
+                        <option value="1.0">Spring</option>
+                        <option value="2.0">Summer</option>
+                    </select>
+                </div>
+                <div>
+                    <button type="submit" class="btn btn-primary">Predict Crop</button>
+                </div>
+            </div>
+        </form>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+
+</html>
